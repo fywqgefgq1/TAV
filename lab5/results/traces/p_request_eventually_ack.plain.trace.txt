@@ -1,0 +1,26 @@
+pan: ltl formula p_request_eventually_ack
+MSC: ~G 38
+  1:	proc  0 (p_request_eventually_ack) model_spin.pml:38 (state 5)	[(1)]
+  2:	proc  1 (RequestResponse) model_spin.pml:9 (state 13)	[((state==idle))]
+  3:	proc  0 (p_request_eventually_ack) model_spin.pml:38 (state 5)	[((!(!((state==req)))&&!((state==ack))))]
+  4:	proc  1 (RequestResponse) model_spin.pml:9 (state 13)	[((state==req))]
+  5:	proc  1 (RequestResponse) model_spin.pml:16 (state 7)	[state = req]
+<<<<<START OF CYCLE>>>>>
+MSC: ~G 43
+  6:	proc  0 (p_request_eventually_ack) model_spin.pml:43 (state 10)	[(!((state==ack)))]
+  7:	proc  1 (RequestResponse) model_spin.pml:9 (state 13)	[((state==req))]
+  8:	proc  1 (RequestResponse) model_spin.pml:16 (state 7)	[state = req]
+spin: trail ends after 8 steps
+#processes 2:
+  8:	proc 0 (p_request_eventually_ack)  model_spin.pml:43 (state 10) (invalid end state)
+		(!((state==ack)))
+  8:	proc 1 (RequestResponse)  model_spin.pml:9 (state 13) (invalid end state)
+		((state==idle))
+		((state==req))
+		((state==ack))
+global vars:
+	mtype  idle:	4
+	mtype  req:	3
+	mtype  ack:	2
+	mtype  error:	1
+	mtype  state:	3
