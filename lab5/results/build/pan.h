@@ -139,22 +139,22 @@ typedef struct S_F_MAP {
 	int upto;
 } S_F_MAP;
 
-#define _nstates4	14	/* p_request_eventually_ack */
+#define _nstates4	14	/* liveness_request_gets_ack */
 #define minseq4	56
 #define maxseq4	68
 #define _endstate4	13
 
-#define _nstates3	16	/* p_idle_next_req */
+#define _nstates3	16	/* safety_idle_to_req */
 #define minseq3	41
 #define maxseq3	55
 #define _endstate3	15
 
-#define _nstates2	16	/* p_ack_next_idle */
+#define _nstates2	16	/* safety_ack_returns_idle */
 #define minseq2	26
 #define maxseq2	40
 #define _endstate2	15
 
-#define _nstates1	11	/* p_no_error */
+#define _nstates1	11	/* safety_no_error */
 #define minseq1	16
 #define maxseq1	25
 #define _endstate1	10
@@ -192,7 +192,7 @@ extern S_F_MAP src_file0[];
 	#endif
 #endif
 
-typedef struct P4 { /* p_request_eventually_ack */
+typedef struct P4 { /* liveness_request_gets_ack */
 	unsigned _pid : 8;  /* 0..255 */
 	unsigned _t   : 4; /* proctype */
 	unsigned _p   : 6; /* state    */
@@ -202,7 +202,7 @@ typedef struct P4 { /* p_request_eventually_ack */
 } P4;
 #define Air4	(sizeof(P4) - 3)
 
-typedef struct P3 { /* p_idle_next_req */
+typedef struct P3 { /* safety_idle_to_req */
 	unsigned _pid : 8;  /* 0..255 */
 	unsigned _t   : 4; /* proctype */
 	unsigned _p   : 6; /* state    */
@@ -212,7 +212,7 @@ typedef struct P3 { /* p_idle_next_req */
 } P3;
 #define Air3	(sizeof(P3) - 3)
 
-typedef struct P2 { /* p_ack_next_idle */
+typedef struct P2 { /* safety_ack_returns_idle */
 	unsigned _pid : 8;  /* 0..255 */
 	unsigned _t   : 4; /* proctype */
 	unsigned _p   : 6; /* state    */
@@ -222,7 +222,7 @@ typedef struct P2 { /* p_ack_next_idle */
 } P2;
 #define Air2	(sizeof(P2) - 3)
 
-typedef struct P1 { /* p_no_error */
+typedef struct P1 { /* safety_no_error */
 	unsigned _pid : 8;  /* 0..255 */
 	unsigned _t   : 4; /* proctype */
 	unsigned _p   : 6; /* state    */

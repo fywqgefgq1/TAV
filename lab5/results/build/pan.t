@@ -24,7 +24,7 @@ settable(void)
 
 	trans = (Trans ***) emalloc(6*sizeof(Trans **));
 
-	/* proctype 4: p_request_eventually_ack */
+	/* proctype 4: liveness_request_gets_ack */
 
 	trans[4] = (Trans **) emalloc(14*sizeof(Trans *));
 
@@ -45,7 +45,7 @@ settable(void)
 	trans[4][12]	= settr(67,0,13,1,0,"break", 0, 2, 0);
 	trans[4][13]	= settr(68,0,0,5,5,"-end-", 0, 3500, 0);
 
-	/* proctype 3: p_idle_next_req */
+	/* proctype 3: safety_idle_to_req */
 
 	trans[3] = (Trans **) emalloc(16*sizeof(Trans *));
 
@@ -70,7 +70,7 @@ settable(void)
 	trans[3][14]	= settr(54,0,15,1,0,"(1)", 0, 2, 0);
 	trans[3][15]	= settr(55,0,0,8,8,"-end-", 0, 3500, 0);
 
-	/* proctype 2: p_ack_next_idle */
+	/* proctype 2: safety_ack_returns_idle */
 
 	trans[2] = (Trans **) emalloc(16*sizeof(Trans *));
 
@@ -95,7 +95,7 @@ settable(void)
 	trans[2][14]	= settr(39,0,15,1,0,"(1)", 0, 2, 0);
 	trans[2][15]	= settr(40,0,0,11,11,"-end-", 0, 3500, 0);
 
-	/* proctype 1: p_no_error */
+	/* proctype 1: safety_no_error */
 
 	trans[1] = (Trans **) emalloc(11*sizeof(Trans *));
 

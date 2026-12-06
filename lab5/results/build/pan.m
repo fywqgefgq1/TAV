@@ -19,7 +19,7 @@
 		if (trpt->o_pm&1) continue;
 		_m = 3; goto P999;
 
-		 /* CLAIM p_request_eventually_ack */
+		 /* CLAIM liveness_request_gets_ack */
 	case 3: // STATE 1 - _spin_nvr.tmp:38 - [((!(!((state==req)))&&!((state==ack))))] (0:0:0 - 1)
 		
 #if defined(VERI) && !defined(NP)
@@ -98,7 +98,7 @@
 		if (!delproc(1, II)) continue;
 		_m = 3; goto P999; /* 0 */
 
-		 /* CLAIM p_idle_next_req */
+		 /* CLAIM safety_idle_to_req */
 	case 6: // STATE 1 - _spin_nvr.tmp:25 - [(!(!((state==idle))))] (0:0:0 - 1)
 		
 #if defined(VERI) && !defined(NP)
@@ -183,7 +183,7 @@
 		if (!delproc(1, II)) continue;
 		_m = 3; goto P999; /* 0 */
 
-		 /* CLAIM p_ack_next_idle */
+		 /* CLAIM safety_ack_returns_idle */
 	case 9: // STATE 1 - _spin_nvr.tmp:12 - [(!(!((state==ack))))] (0:0:0 - 1)
 		
 #if defined(VERI) && !defined(NP)
@@ -268,7 +268,7 @@
 		if (!delproc(1, II)) continue;
 		_m = 3; goto P999; /* 0 */
 
-		 /* CLAIM p_no_error */
+		 /* CLAIM safety_no_error */
 	case 12: // STATE 1 - _spin_nvr.tmp:3 - [(!((state!=error)))] (6:0:0 - 1)
 		
 #if defined(VERI) && !defined(NP)

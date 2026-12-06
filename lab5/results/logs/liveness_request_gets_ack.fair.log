@@ -1,4 +1,4 @@
-pan: ltl formula p_request_eventually_ack
+pan: ltl formula liveness_request_gets_ack
 pan:1: acceptance cycle (at depth 5)
 pan: wrote model_spin.pml.trail
 
@@ -7,7 +7,7 @@ Warning: Search not completed
 	+ Partial Order Reduction
 
 Full statespace search for:
-	never claim         	+ (p_request_eventually_ack)
+	never claim         	+ (liveness_request_gets_ack)
 	assertion violations	+ (if within scope of claim)
 	acceptance   cycles 	+ (fairness enabled)
 	invalid end states	- (disabled by never claim)

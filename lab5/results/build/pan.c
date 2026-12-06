@@ -602,10 +602,10 @@ short Air[] = {  (short) Air0, (short) Air1, (short) Air2, (short) Air3, (short)
 	 };
 char *procname[] = {
    "RequestResponse",
-   "p_no_error",
-   "p_ack_next_idle",
-   "p_idle_next_req",
-   "p_request_eventually_ack",
+   "safety_no_error",
+   "safety_ack_returns_idle",
+   "safety_idle_to_req",
+   "liveness_request_gets_ack",
    ":np_:",
 	0
 };
@@ -614,10 +614,10 @@ enum btypes { NONE=0, N_CLAIM=1, I_PROC=2, A_PROC=3, P_PROC=4, E_TRACE=5, N_TRAC
 
 int Btypes[] = {
    3,	/* RequestResponse */
-   1,	/* p_no_error */
-   1,	/* p_ack_next_idle */
-   1,	/* p_idle_next_req */
-   1,	/* p_request_eventually_ack */
+   1,	/* safety_no_error */
+   1,	/* safety_ack_returns_idle */
+   1,	/* safety_idle_to_req */
+   1,	/* liveness_request_gets_ack */
    0	/* :np_: */
 };
 
@@ -890,25 +890,25 @@ addproc(int calling_pid, int priority, int n)
 	switch (n) {
 #ifndef NOCLAIM
 	case 6:	/* claim select */
-		spin_c_typ[0] = 4; /* p_request_eventually_ack */
+		spin_c_typ[0] = 4; /* liveness_request_gets_ack */
 		((P6 *)pptr(h))->c_cur[0] = 5;
 		reached4[5]=1;
-		spin_c_typ[1] = 3; /* p_idle_next_req */
+		spin_c_typ[1] = 3; /* safety_idle_to_req */
 		((P6 *)pptr(h))->c_cur[1] = 5;
 		reached3[5]=1;
-		spin_c_typ[2] = 2; /* p_ack_next_idle */
+		spin_c_typ[2] = 2; /* safety_ack_returns_idle */
 		((P6 *)pptr(h))->c_cur[2] = 5;
 		reached2[5]=1;
-		spin_c_typ[3] = 1; /* p_no_error */
+		spin_c_typ[3] = 1; /* safety_no_error */
 		((P6 *)pptr(h))->c_cur[3] = 6;
 		reached1[6]=1;
 		((P6 *)pptr(h))->_t = 1;
 		((P6 *)pptr(h))->_p = 6;
-		((P6 *)pptr(h))->_n = 3; /* p_no_error */
+		((P6 *)pptr(h))->_n = 3; /* safety_no_error */
 		src_claim = src_ln1;
 #ifndef BFS
 		if (whichclaim == -1 && claimname == NULL)
-			printf("pan: ltl formula p_no_error\n");
+			printf("pan: ltl formula safety_no_error\n");
 #endif
 		if (whichclaim != -1)
 		{	select_claim(whichclaim);
@@ -925,7 +925,7 @@ addproc(int calling_pid, int priority, int n)
 		reached5[0] = 1;
 		accpstate[5][1] = 1;
 		break;
-	case 4:	/* p_request_eventually_ack */
+	case 4:	/* liveness_request_gets_ack */
 		((P4 *)pptr(h))->_t = 4;
 		((P4 *)pptr(h))->_p = 5;
 #ifdef HAS_PRIORITY
@@ -941,7 +941,7 @@ addproc(int calling_pid, int priority, int n)
 		locinit4(h);
 #endif
 		break;
-	case 3:	/* p_idle_next_req */
+	case 3:	/* safety_idle_to_req */
 		((P3 *)pptr(h))->_t = 3;
 		((P3 *)pptr(h))->_p = 5;
 #ifdef HAS_PRIORITY
@@ -957,7 +957,7 @@ addproc(int calling_pid, int priority, int n)
 		locinit3(h);
 #endif
 		break;
-	case 2:	/* p_ack_next_idle */
+	case 2:	/* safety_ack_returns_idle */
 		((P2 *)pptr(h))->_t = 2;
 		((P2 *)pptr(h))->_p = 5;
 #ifdef HAS_PRIORITY
@@ -973,7 +973,7 @@ addproc(int calling_pid, int priority, int n)
 		locinit2(h);
 #endif
 		break;
-	case 1:	/* p_no_error */
+	case 1:	/* safety_no_error */
 		((P1 *)pptr(h))->_t = 1;
 		((P1 *)pptr(h))->_p = 6;
 #ifdef HAS_PRIORITY

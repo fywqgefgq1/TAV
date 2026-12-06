@@ -2,7 +2,7 @@
 	default: Uerror("bad return move");
 	case  0: goto R999; /* nothing to undo */
 
-		 /* CLAIM p_request_eventually_ack */
+		 /* CLAIM liveness_request_gets_ack */
 ;
 		;
 		;
@@ -15,7 +15,7 @@
 		;
 		goto R999;
 
-		 /* CLAIM p_idle_next_req */
+		 /* CLAIM safety_idle_to_req */
 ;
 		;
 		;
@@ -30,7 +30,7 @@
 		;
 		goto R999;
 
-		 /* CLAIM p_ack_next_idle */
+		 /* CLAIM safety_ack_returns_idle */
 ;
 		;
 		;
@@ -45,7 +45,7 @@
 		;
 		goto R999;
 
-		 /* CLAIM p_no_error */
+		 /* CLAIM safety_no_error */
 ;
 		
 	case 12: // STATE 1

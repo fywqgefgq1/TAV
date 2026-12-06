@@ -1,4 +1,4 @@
-never p_no_error {    /* !([] ((state!=error))) */
+never safety_no_error {    /* !([] ((state!=error))) */
 T0_init:
 	do
 	:: atomic { (! (((state!=error)))) -> assert(!(! (((state!=error))))) }
@@ -7,7 +7,7 @@ T0_init:
 accept_all:
 	skip
 }
-never p_ack_next_idle {    /* !([] ((! ((state==ack))) || (X ((state==idle))))) */
+never safety_ack_returns_idle {    /* !([] ((! ((state==ack))) || (X ((state==idle))))) */
 T0_init:
 	do
 	:: (! ((! ((state==ack))))) -> goto accept_S0
@@ -20,7 +20,7 @@ accept_S0:
 accept_all:
 	skip
 }
-never p_idle_next_req {    /* !([] ((! ((state==idle))) || (X ((state==req))))) */
+never safety_idle_to_req {    /* !([] ((! ((state==idle))) || (X ((state==req))))) */
 T0_init:
 	do
 	:: (! ((! ((state==idle))))) -> goto accept_S0
@@ -33,7 +33,7 @@ accept_S0:
 accept_all:
 	skip
 }
-never p_request_eventually_ack {    /* !([] ((! ((state==req))) || (<> ((state==ack))))) */
+never liveness_request_gets_ack {    /* !([] ((! ((state==req))) || (<> ((state==ack))))) */
 T0_init:
 	do
 	:: (! ((! ((state==req)))) && ! (((state==ack)))) -> goto accept_S4

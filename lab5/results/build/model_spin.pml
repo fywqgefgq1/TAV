@@ -25,18 +25,18 @@ active proctype RequestResponse()
     od
 }
 
-ltl p_no_error {
+ltl safety_no_error {
     [] (state != error)
 }
 
-ltl p_ack_next_idle {
+ltl safety_ack_returns_idle {
     [] ((state == ack) -> X (state == idle))
 }
 
-ltl p_idle_next_req {
+ltl safety_idle_to_req {
     [] ((state == idle) -> X (state == req))
 }
 
-ltl p_request_eventually_ack {
+ltl liveness_request_gets_ack {
     [] ((state == req) -> <> (state == ack))
 }

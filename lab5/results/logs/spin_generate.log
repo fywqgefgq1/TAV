@@ -1,8 +1,8 @@
-ltl p_no_error: [] ((state!=error))
-ltl p_ack_next_idle: [] ((! ((state==ack))) || (X ((state==idle))))
-ltl p_idle_next_req: [] ((! ((state==idle))) || (X ((state==req))))
-ltl p_request_eventually_ack: [] ((! ((state==req))) || (<> ((state==ack))))
-  the model contains 4 never claims: p_request_eventually_ack, p_idle_next_req, p_ack_next_idle, p_no_error
+ltl safety_no_error: [] ((state!=error))
+ltl safety_ack_returns_idle: [] ((! ((state==ack))) || (X ((state==idle))))
+ltl safety_idle_to_req: [] ((! ((state==idle))) || (X ((state==req))))
+ltl liveness_request_gets_ack: [] ((! ((state==req))) || (<> ((state==ack))))
+  the model contains 4 never claims: liveness_request_gets_ack, safety_idle_to_req, safety_ack_returns_idle, safety_no_error
   only one claim is used in a verification run
-  choose which one with ./pan -a -N name (defaults to -N p_no_error)
-  or use e.g.: spin -search -ltl p_no_error model_spin.pml
+  choose which one with ./pan -a -N name (defaults to -N safety_no_error)
+  or use e.g.: spin -search -ltl safety_no_error model_spin.pml

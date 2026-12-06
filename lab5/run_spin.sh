@@ -29,8 +29,6 @@ PROPS=$(grep -oE '^[[:space:]]*ltl[[:space:]]+[A-Za-z_][A-Za-z0-9_]*' "$M" | awk
 
 echo "property,mode,verdict,errors,states_stored,transitions,memory_MB,time_s" > "$RESULTS/spin_results.csv"
 {
-  echo "# Spin results for \`$M\`"
-  echo
   echo "| property | mode | verdict | errors | states | transitions | memory (MB) | time (s) |"
   echo "|---|---|---|---|---|---|---|---|"
 } > "$RESULTS/spin_results.md"

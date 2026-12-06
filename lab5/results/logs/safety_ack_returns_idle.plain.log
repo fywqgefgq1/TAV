@@ -1,18 +1,18 @@
-pan: ltl formula p_no_error
+pan: ltl formula safety_ack_returns_idle
 
 (Spin Version 6.5.2 -- 6 December 2019)
 	+ Partial Order Reduction
 
 Full statespace search for:
-	never claim         	+ (p_no_error)
+	never claim         	+ (safety_ack_returns_idle)
 	assertion violations	+ (if within scope of claim)
 	acceptance   cycles 	+ (fairness disabled)
 	invalid end states	- (disabled by never claim)
 
-State-vector 28 byte, depth reached 6, errors: 0
-        3 states, stored
+State-vector 28 byte, depth reached 7, errors: 0
+        4 states, stored
         2 states, matched
-        5 transitions (= stored+matched)
+        6 transitions (= stored+matched)
         1 atomic steps
 hash conflicts:         0 (resolved)
 
@@ -27,8 +27,8 @@ Stats on memory usage (in Megabytes):
 unreached in proctype RequestResponse
 	model_spin.pml:26, state 16, "-end-"
 	(1 of 16 states)
-unreached in claim p_no_error
-	_spin_nvr.tmp:8, state 10, "-end-"
-	(1 of 10 states)
+unreached in claim safety_ack_returns_idle
+	_spin_nvr.tmp:21, state 15, "-end-"
+	(1 of 15 states)
 
 pan: elapsed time 0 seconds
