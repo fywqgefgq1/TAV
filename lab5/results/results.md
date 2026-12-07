@@ -1,4 +1,3 @@
-## Результаты
 1. `G (state != error)` — TRUE: `error` недостижимо.
 2. `G ((state = ack) -> X (state = idle))` — TRUE: единственный преемник `ack` — `idle`.
 3. `G ((state = idle) -> X (state = req))` — TRUE: единственный преемник `idle` — `req`.
