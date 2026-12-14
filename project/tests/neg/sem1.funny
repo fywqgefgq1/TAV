@@ -1,0 +1,2 @@
+bar(a: int, b: int) returns c: int { c = a + b; }
+foo(x: int) returns y: int { y = bar(x); }

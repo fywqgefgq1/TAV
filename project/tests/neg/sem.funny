@@ -1,0 +1,2 @@
+foo(x: int) returns y: int { y = x; }
+foo(a: int) returns b: int { b = a; }
