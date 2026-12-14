@@ -1,9 +1,4 @@
 #!/usr/bin/env python3
-"""funnyc: compiler of the Funny language to JVM byte code.
-
-    funnyc.py build prog.funny -o build          -> build/Prog.class
-    funnyc.py run   prog.funny func 5 [1,2,3]    -> compile, then execute on the JVM
-"""
 from __future__ import annotations
 
 import argparse

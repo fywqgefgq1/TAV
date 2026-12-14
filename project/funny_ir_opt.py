@@ -185,7 +185,6 @@ class IRGenError(Exception):
     pass
 
 class IRTrap(Exception):
-    """Run-time failure in the IR interpreter; `kind` is the matching JVM exception class."""
 
     def __init__(self, msg: str, kind: str = "limit"):
         super().__init__(msg)
