@@ -1,14 +1,18 @@
 ## 1.
 
-```text
-fun sum_to_n(n)
-    i := 0
-    s := 0
-    while i < n do
-        s := s + i + 1
-        i := i + 1
-    od
-    return s
+```funny
+sum_to_n(n: int)
+    returns s: int
+    uses i: int
+{
+    i = 0;
+    s = 0;
+    while (i < n)
+    {
+        s = s + i + 1;
+        i = i + 1;
+    }
+}
 ```
 
 ### Спецификация
@@ -39,15 +43,19 @@ $$
 
 ## 2.
 
-```text
-fun factorial(n)
-    i := 1
-    f := 1
-    while i <= n do
-        f := f * i
-        i := i + 1
-    od
-    return f
+```funny
+factorial(n: int)
+    returns f: int
+    uses i: int
+{
+    i = 1;
+    f = 1;
+    while (i <= n)
+    {
+        f = f * i;
+        i = i + 1;
+    }
+}
 ```
 
 ### Спецификация
@@ -75,18 +83,23 @@ $$
 f\cdot i=(i-1)!\cdot i=i!.
 $$
 
-Следовательно, при условии цикла \(i\le n\) инвариант сохраняется.
+Следовательно, при условии цикла $$i\le n$$ инвариант сохраняется.
 
 ## 3.
 
-```text
-fun absolute(x)
-    if x >= 0 then
-        y := x
+```funny
+absolute(x: int)
+    returns y: int
+{
+    if (x >= 0)
+    {
+        y = x;
+    }
     else
-        y := 0 - x
-    fi
-    return y
+    {
+        y = 0 - x;
+    }
+}
 ```
 
 ### Спецификация
@@ -110,7 +123,7 @@ $$
 wp(y:=x,Q)\equiv x\ge0\land x^2=x^2.
 $$
 
-При условии ветви \(x\ge0\) постусловие выполнено.
+При условии ветви $$x\ge0$$ постусловие выполнено.
 
 Для второй ветви:
 
